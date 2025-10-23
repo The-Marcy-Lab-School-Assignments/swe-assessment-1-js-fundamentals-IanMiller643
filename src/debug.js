@@ -12,7 +12,7 @@
 // This function should print and return a message based on temperature
 
 const fixVariables = (temp) => {
-  let msg = ""
+  let msg = '';
   if (temp < 30) {
     msg = 'Pretty chilly.';
   } else if (temp < 70) {
