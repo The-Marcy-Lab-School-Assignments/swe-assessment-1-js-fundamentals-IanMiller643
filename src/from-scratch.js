@@ -15,6 +15,19 @@
 
 const petJudger = (petBreed, petName) => {
   // Your code here
+  if (petBreed === undefined || petName === undefined) {
+    console.log('Missing information. Please provide a valid pet.');
+  } else if (petBreed === 'dog') {
+    console.log(`I love dogs! ${petName} is so cute!`)
+  } else if (petBreed === 'cat') {
+    console.log(`I love cats! ${petName} is so cute!`)
+  } else if (petBreed === 'turtle') {
+    console.log(`Who doesn't love a good turtle? ${petName} is the tops.`)
+  } else if (petBreed === 'snake') {
+    console.log(`Not a fan, please take ${petName} and leave.`)
+  } else {
+    console.log('What an...interesting pet.');
+  }
 };
 
 // ============================================
@@ -23,30 +36,65 @@ const petJudger = (petBreed, petName) => {
 
 const loopFromOneUpToAnother = (firstNum, secondNum) => {
   // Your code here
+  for (let i = firstNum; i < secondNum; i++) {
+    console.log(i);
+  }
 };
-
 // ============================================
 // Question 3: shoutEveryLetterForLoop
 // ============================================
 
 const shoutEveryLetterForLoop = (str) => {
   // Your code here
+  for (let i = 0; i < str.length; i++) {
+    console.log(`${str[i].toUpperCase()}!`);
+  }
 };
-
 // ============================================
 // Question 4: letterCaseCounts
 // ============================================
 
 const letterCaseCounts = (str) => {
   // Your code here
-};
+  const lower = 'abcdefghijklmnopqrstuvwxyz';
+  const upper = lower.toUpperCase();
+  const special = '1234567890-=`~ !@#$%^&*()_+[]|}{;:,./?><'
+  const letterCase = {
+    lowercase: 0,
+    uppercase: 0,
+    neither: 0,
+  };
 
+  for (let i = 0; i < str.length; i++) {
+    for (let j = 0; j < special.length; j++) {
+      if (str[i] === special[j]) {
+        letterCase.neither++;
+      }
+    }
+    for (let j = 0; j < lower.length; j++) {
+      if (str[i] === lower[j]) {
+        letterCase.lowercase++;
+      } else if (str[i] === upper[j]) {
+        letterCase.uppercase++;
+      }
+    }
+  }
+
+  return letterCase;
+};
 // ============================================
 // Question 5: getNamesOfGreedyGnomes
 // ============================================
 
 const getNamesOfGreedyGnomes = (gnomes) => {
   // Your code here
+  const greedy = [];
+  for (let i = 0; i < gnomes.length; i++) {
+    if (gnomes[i].stolenDecorations.length > 1) {
+      greedy.push(gnomes[i].name);
+    }
+  }
+  return greedy;
 };
 
 // ============================================
