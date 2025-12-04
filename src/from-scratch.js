@@ -58,7 +58,7 @@ const letterCaseCounts = (str) => {
   // Your code here
   const lower = 'abcdefghijklmnopqrstuvwxyz';
   const upper = lower.toUpperCase();
-  const special = '1234567890-=`~ !@#$%^&*()_+[]|}{;:,./?><'
+
   const letterCase = {
     lowercase: 0,
     uppercase: 0,
@@ -66,17 +66,13 @@ const letterCaseCounts = (str) => {
   };
 
   for (let i = 0; i < str.length; i++) {
-    for (let j = 0; j < special.length; j++) {
-      if (str[i] === special[j]) {
-        letterCase.neither++;
-      }
-    }
-    for (let j = 0; j < lower.length; j++) {
-      if (str[i] === lower[j]) {
-        letterCase.lowercase++;
-      } else if (str[i] === upper[j]) {
-        letterCase.uppercase++;
-      }
+    const char = str[i];
+    if (upper.includes(char)) {
+      letterCase.uppercase++;
+    } else if (lower.includes(char)) {
+      letterCase.lowercase++;
+    } else {
+      letterCase.neither++;
     }
   }
 
