@@ -7,7 +7,7 @@ Write your responses directly in this file. Follow markdown formatting guideline
 ## Section 1: Short Response
 
 ### Question 1
-The following block of code throws a reference error.
+The following block of code throws a `referenceError`.
 ``` js
 const react = (isReuben) => {
   if (isReuben) {
@@ -21,12 +21,12 @@ const react = (isReuben) => {
 
 react(true);
 ``` 
-This happens because the `currentStatus` variable is being declared within the wrong scope. This means when you try to access the variable outside of the `if else` statement, you'll be given a reference error.
+This happens because the `currentStatus` **variable** is being declared within the wrong **scope**. Variables that are declared with the `let` keyword have **block scope** which means when you try to access the variable outside of the `if else` statement, you'll be given a `referenceError`.
 
 One way to fix the error:
 ```js
 const react = (isReuben) => {
-    let currentStatus = "";
+  let currentStatus = "";
   if (isReuben) {
     currentStatus = 'Everything is just fine';
   } else {
@@ -69,26 +69,26 @@ Laisha is also the hardest working person in the room.
 Since the `shoutOut` function is creating another variable called `theHustler` within its block scope, it doesnt affect the variable with the same name outside of the funnction.
 
 ### Question 4
-What happens when we're declaring a function and we want it take as many arguments as the user wants to input? Normally a function can only take in the same amount of arguments as there are parameters, but there's a way to override that. Using rest parameters, your function can take in an indefinite amount of arguments and store them into an array.
+What happens when we're declaring a **function** and we want it take as many **arguments** as the user wants to input? Normally a function can only take in the same amount of arguments as there are **parameters**, but there's a way to override that. Using **rest parameters**, your function can take in an *indefinite* amount of arguments and store them into an array.
 
 Here's an example of this: 
 ```js
 const sum = (...nums) => {
-    let add = 0;
+    let total = 0;
     for (let i = 0; i < nums.length; i++) {
-        add += nums[i];
+        total += nums[i];
     }
-    return add;
-
+    return total;
+}
 sum(1, 2, 10); // 13
 sum(5); // 5
 sum(100, 200, 800, 1, 1, 1); // 1103;
-}
+
 ```
 As you can see in the example, a rest function is used by placing three dots before the parameter `nums`. The function `sum` that was declared using a rest parameter takes numbers as arguments and returns the sum of them.
 
 ### Question 5
-Scope determines whether variables, functions, or expressions can be referenced in different contexts. One way to think of scope would be to compare it to a house. Within a house you have different rooms, but there are certain things in the house that you can only access from a specific room. Even though the kitchen and the bedroom are in the same house, you can only cook in one of those rooms and sleep in the other.
+**Scope** determines whether **variables**, **functions**, or **expressions** can be referenced in different contexts. One way to think of scope would be to compare it to a house. Within a house you have different rooms, but there are certain things in the house that you can only access from a specific room. Even though the kitchen and the bedroom are in the same house, you can only cook in one of those rooms and sleep in the other.
 
 Here's an example of scope:
 ```js
@@ -104,7 +104,7 @@ In the example above, the `leavesColor` variable is declared within the tree fun
 
 
 ### Question 6
-A module is a file that contains code which can be imported or exported to other files. Using different modules in your programs can help tame the clutter by seperating different variables and functions that do specific things into other files.
+A module is a file that contains code which can be **imported** or **exported** to other files. Using different modules in your programs can help tame the clutter by separating different variables and functions that do specific things into other files.
 
 ```js
 //File name: hobbies.js
@@ -131,9 +131,7 @@ const fruits = ['apple', 'banana', 'cherry', 'date'];
 const fruitsMinusOne = removeLastFrom(fruits);
 ```
 
-After this code runs, the `fruits` array will still be `[apple, banana, cherry]` and `fruitsMinusOne` will be `[apple, banana]`.
-It's necessary to make a copy of the array for this to be a pure function because pure functions don't mutate the input. If a copy wasn't made then the original array would be changed, making the function impure.
-We want the function to be pure so that the original array keeps its same values which can then be accessed again at a later point.
+After this code runs, the `fruits` array will still be `[apple, banana, cherry, date]` and `fruitsMinusOne` will be `[apple, banana, cherry]`. It's necessary to make a copy of the array for this to be a pure function because pure functions don't mutate the input. Because arrays are reference types, the parameter holds the reference to the provided array, not a copy of the array's data. Therefore, mutating the input array would cause the side effect of mutating a value outside of the function's scope, making the function impure. We want the function to be pure so that the original array keeps its same values which can then be accessed again at a later point.
 ### Question 8
 In order to represent each item in the shopping cart I would use an object. This allows me to give each item a price, an amount, and a name.
 The entire shopping cart would be an array. Each item in the shopping cart will be the element of that array and it would simple to iterate through each of them.
