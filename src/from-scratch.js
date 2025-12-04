@@ -66,7 +66,7 @@ const letterCaseCounts = (str) => {
   };
 
   for (let i = 0; i < str.length; i++) {
-    let char = str[i];
+    const char = str[i];
     if (upper.includes(char)) {
       letterCase.uppercase++;
     } else if (lower.includes(char)) {
